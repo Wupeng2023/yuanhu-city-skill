@@ -1,0 +1,77 @@
+{
+  "city": "绍兴",
+  "slug": "shaoxing",
+  "duration_sec": 20,
+  "arc": {"apex": 0.52, "dip": 0.082},
+  "city_brief": "江南水乡、乌篷船与黄酒，青灰瓦白墙、墨绿水色，文人气质温润含蓄。",
+  "palette": ["#6f8f8a", "#d9d5c8", "#2f3a3c"],
+  "music": {"style": "jiangnan", "mood": "温润灵秀的江南丝竹", "intensity": 0.68, "root": "G", "tempo_bpm": 72},
+  "landmarks": [
+    {
+      "key": "water_town",
+      "title_cn": "水墨绍兴",
+      "title_en": "INK-WASH SHAOXING",
+      "visual": "清晨水乡河道，乌篷船与石桥倒影铺成球面缓弧",
+      "prompt": "真实纪实摄影，浙江绍兴水乡清晨：画面下方是一道铺满下半屏的巨大球面缓弧——平静墨绿色河水与两岸青瓦白墙倒影随球面微微弯曲，弧面上停着一条乌篷船与半截石拱桥；弧线平缓，顶端在画面约52%高处；画面上方约40%是干净清透的晨雾天空留白（用于压字幕）；不要完整圆球、不要人物正面、不要文字水印，写实质感，8K超清。",
+      "role": "opening",
+      "source": "refs/water_town.png",
+      "zoom_end": 1.03,
+      "energy": 0.42
+    },
+    {
+      "key": "east_lake",
+      "title_cn": "东湖",
+      "title_en": "EAST LAKE",
+      "visual": "东湖峭壁与石桥，碧水球面",
+      "prompt": "真实纪实摄影，绍兴东湖：画面下方铺满巨大球面缓弧——碧绿湖水与木栈道、石拱桥沿球面弯曲，远处是陡峭青石崖壁；弧顶在约52%高度，弧线平缓；上方40%为干净天空留白用于压字幕；不要完整圆球、不要文字水印、不要人物正面，写实摄影，8K超清。",
+      "role": "opening",
+      "source": "refs/east_lake.png",
+      "zoom_end": 1.03,
+      "energy": 0.48
+    },
+    {
+      "key": "hengtang",
+      "title_cn": "千年黄酒",
+      "title_en": "AGED RICE WINE",
+      "visual": "陶坛黄酒封泥与酒标纹理球面",
+      "prompt": "真实纪实摄影，绍兴黄酒：画面下方是巨大球面缓弧——一排排褐色陶制酒坛肩部沿球面排布，坛口封红布泥头，湿润陶釉高光细腻；弧顶约位于画面52%高度，弧线平缓；上方40%为深色酒窖留白（用于压字幕）；单一材质球面，不要完整圆球、不要文字水印、不要人物，写实质感，8K超清。",
+      "role": "body",
+      "source": "refs/hengtang.png",
+      "zoom_end": 1.26,
+      "energy": 0.6
+    },
+    {
+      "key": "lu_xun",
+      "title_cn": "鲁迅故里",
+      "title_en": "LU XUN'S HOMETOWN",
+      "visual": "白墙黛瓦台门与屋檐沿平缓弧线铺开",
+      "prompt": "真实纪实摄影，绍兴鲁迅故里：画面下方是一道沿巨大球面顶部平缓弧线铺开的江南建筑群——白墙黛瓦、黑漆台门、飞檐翘角与石板路，檐口沿弧线整齐展开；弧顶位于画面约52%高度，弧线平缓不要鼓成半球；上方约38%为干净灰白天光留白（用于压字幕）；不要人物正面、不要文字水印、不要现代设施，写实摄影，8K超清。",
+      "role": "body",
+      "source": "refs/lu_xun.png",
+      "zoom_end": 1.18,
+      "energy": 0.66
+    },
+    {
+      "key": "lan_ting",
+      "title_cn": "兰亭",
+      "title_en": "LAN PAVILION",
+      "visual": "兰亭鹅池碑亭与竹影球面",
+      "prompt": "真实纪实摄影，绍兴兰亭：画面下方为巨大球面缓弧——青石曲水与墨绿池塘环绕，一座古朴四角碑亭与翠竹沿球面弧线铺开，水面浮着几点墨色；弧顶在画面约52%高度，弧线平缓；上方40%为清透天光留白（用于压字幕）；不要完整圆球、不要文字水印、不要人物正面，写实质感，8K超清。",
+      "role": "body",
+      "source": "refs/lan_ting.png",
+      "zoom_end": 1.24,
+      "energy": 0.62
+    },
+    {
+      "key": "stone_bridge",
+      "title_cn": "古桥人家",
+      "title_en": "ANCIENT STONE BRIDGES",
+      "visual": "石拱桥与水乡夜色灯影",
+      "prompt": "真实纪实摄影，绍兴古城夜色：画面下方铺满巨大球面缓弧——青石拱桥与沿河白墙黛瓦倒映在墨色河面，红灯笼暖光沿河岸点亮，灯影随球面弯曲；弧顶在约52%高度，弧线平缓；上方42%为纯净深蓝夜空留白（用于压字幕）；不要完整圆球、不要文字水印、不要人物正面，写实摄影，8K超清。",
+      "role": "ending",
+      "source": "refs/stone_bridge.png",
+      "zoom_end": 1.04,
+      "energy": 0.9
+    }
+  ]
+}
