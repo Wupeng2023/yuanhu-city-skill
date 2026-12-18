@@ -2,7 +2,7 @@
 
 给一个城市名，自动生成一条 20–40 秒的「巨大球面只露顶部平缓弧」风格城市宣传短视频（1920×1080 / 30fps / 毛笔标题 / 硬切缓推 / 按城市气质程序化生成原创配乐）。
 
-这是一个 WorkBuddy Agent Skill，遵循 `SKILL.md` 规范；也可以把里面的 `scripts/` 当独立 Python 工具链直接用。
+这是一个Agent Skill，遵循 `SKILL.md` 规范；也可以把里面的 `scripts/` 当独立 Python 工具链直接用。
 
 ## 特点
 
