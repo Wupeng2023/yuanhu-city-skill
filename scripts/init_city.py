@@ -2,7 +2,7 @@
 
 生成的目录结构:
   <out>/city_profile.json   城市档案（待填/待补全：地标、气质、色彩、音乐）
-  <out>/refs/               生图原图（球面弧初稿，来自 ImageGen / gen_image.py）
+  <out>/refs/               生图原图（球面弧初稿，来自 Agent 生图工具 / gen_image.py）
   <out>/photos/             可选：用户已有实拍照片（直接可用）
   <out>/aligned/            对齐到 0.52/0.082 的 1920×1080 中间图
   <out>/prepared/           prepare_shots.py 输出的成片素材

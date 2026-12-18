@@ -1,6 +1,6 @@
 """可选：调用你自己配置的大模型 API，把一个城市名变成 city_profile.json（地标清单 + 生图提示词 + 音乐方向）。
 
-不配置也能用：直接由 WorkBuddy 的模型按 references/city-research.md 写出 city_profile.json 即可。
+不配置也能用：直接由当前 Agent 模型按 references/city-research.md 写出 city_profile.json 即可。
 配置方式（任意 OpenAI 兼容 /chat/completions 端点）:
   set LLM_API_KEY=sk-xxx            (必需)
   set LLM_BASE_URL=https://api.openai.com/v1   (可选，默认官方；也可填火山方舟/通义/DeepSeek/OpenRouter/本地网关)
@@ -58,7 +58,7 @@ def call_llm(city, slug, duration, nlm):
     key = os.environ.get("LLM_API_KEY", "").strip()
     if not key:
         print("未配置 LLM_API_KEY。两条路：\n"
-              "  A) 不调 API：由 WorkBuddy 当前模型直接按 references/city-research.md 写 city_profile.json；\n"
+              "  A) 不调 API：由当前 Agent 模型直接按 references/city-research.md 写 city_profile.json；\n"
               "  B) 配置任意 OpenAI 兼容端点：set LLM_API_KEY=... [LLM_BASE_URL=...] [LLM_MODEL=...] 后重跑。")
         sys.exit(2)
     base = os.environ.get("LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/")

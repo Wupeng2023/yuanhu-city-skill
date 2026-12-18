@@ -1,5 +1,5 @@
 """可选：调用你自己配置的生图 API（任意 OpenAI 兼容 images 接口）出图。不配置也能用——
-直接用 WorkBuddy 内置 ImageGen 工具，或使用已有照片（放 photos/ 目录）。
+直接用 Agent 自带的生图工具，或使用已有照片（放 photos/ 目录）。
 
 配置环境变量:
   set IMAGE_API_KEY=sk-xxx                              (必需)
@@ -90,7 +90,7 @@ def main():
     key = os.environ.get("IMAGE_API_KEY", "").strip()
     if not key:
         print("未配置 IMAGE_API_KEY。可以用：\n"
-              "  1) WorkBuddy 内置 ImageGen 工具直接生成（无需 key，推荐）；\n"
+              "  1) 用 Agent 自带的生图工具直接生成（无需 key，推荐）；\n"
               "  2) 把用户已有照片放进 photos/ 直接使用（不需要生图）；\n"
               "  3) 或配置任意 OpenAI 兼容生图端点后重跑：set IMAGE_API_KEY=... [IMAGE_BASE_URL=...] [IMAGE_MODEL=...]")
         sys.exit(2)

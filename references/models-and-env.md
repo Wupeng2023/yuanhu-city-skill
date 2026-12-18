@@ -4,7 +4,7 @@
 
 | 项目 | 要求 | 检查/安装 |
 |---|---|---|
-| WorkBuddy 客户端 | 运行本 skill 的宿主（提供对话、联网调研、内置生图工具、文件读写） | — |
+| 宿主 Agent | 不限定客户端：任何能读写文件、执行命令、联网调研的 Agent 均可（自带生图工具更佳） | — |
 | Python | 3.9 及以上 | `python --version` |
 | Python 依赖 | `numpy`、`opencv-python`、`Pillow` | `python scripts/check_env.py`；缺：`pip install numpy opencv-python Pillow` |
 | ffmpeg / ffprobe | 需在 PATH（编码 mp4、混音、取帧、探针） | `ffmpeg -version`；未装则装静态版并加 PATH |
@@ -16,7 +16,7 @@
 
 | 路径 | 需要什么 | 怎么做 |
 |---|---|---|
-| **A. WorkBuddy 内置生图工具**（推荐，零配置） | 无 API key | 由 Agent 按 `references/prompt-templates.md` 逐镜出图，保存到 `<项目>/refs/<key>.png`（16:9 / 2K） |
+| **A. Agent 自带的生图工具**（推荐，零配置） | 无 API key | 由 Agent 按 `references/prompt-templates.md` 逐镜出图，保存到 `<项目>/refs/<key>.png`（16:9 / 2K） |
 | **B. 自己配置生图模型 API** | `IMAGE_API_KEY`（必需）+ 可选 `IMAGE_BASE_URL`、`IMAGE_MODEL` | `python scripts/gen_image.py --prompt "<提示词或 .txt>" --out "$P/refs/<key>.png" [--ref 参考图] [--aspect 16:9]`，接口为 OpenAI 兼容 `/images/generations` 与 `/images/edits` |
 | **C. 用户已有照片** | 无需任何模型/API | 照片放 `<项目>/photos/`，Agent 转 1920×1080/16:9 进 `refs/` 或 `aligned/`；实景可不拉弧 |
 
@@ -38,7 +38,7 @@ set IMAGE_MODEL=gpt-image-1
 - 只要服务提供 **OpenAI 兼容**的 `/chat/completions` 或 `/images/generations`（+ `/images/edits`），就能用：OpenAI、火山方舟（豆包 Seedream 等）、阿里百炼/通义万相兼容端点、硅基流动、DeepSeek、OpenRouter、OneAPI/自建网关、本地 vLLM 等。把 `*_BASE_URL` 改到该服务的 `/v1` 等价地址，`*_MODEL` 改成该服务的模型名。
 - 不配置任何 key：`plan_city.py` / `gen_image.py` 会提示并退出码 2，Agent 改用「当前模型直接策划 + 内置生图工具 / 已有照片」，全流程照样能出片。
 - 生图尺寸：默认 `--aspect 16:9` → `1536x1024`（gpt-image-1）。其他服务只支持特定尺寸时用 `--size 2688x1536`、`--size 1920x1080` 等显式指定；若返回方图/异形图，`prepare_shots.py` 会自动等比例铺满并居中裁切到 1920×1080（不拉伸）。
-- 图生图/参考图：`gen_image.py --ref` 会自动把参考图压到 1600px、JPEG q88（避开 5MB 限制）；内置 ImageGen 工具同样支持参考图/编辑，把参考图也压到 1600px 以内更稳。
+- 图生图/参考图：`gen_image.py --ref` 会自动把参考图压到 1600px、JPEG q88（避开 5MB 限制）；Agent 自带的生图/图生图工具同样支持参考图/编辑，把参考图也压到 1600px 以内更稳。
 
 ## 4. 常见故障排查
 

@@ -1,6 +1,6 @@
 ---
 name: yuanhu-city
-description: 圆弧城市（又称“弧底”）：只要给一个城市名，就自动调研城市特点与地标，产出 20–40 秒的“巨大球面只露顶部平缓弧”风格城市宣传短视频（1920×1080 / 30fps / 毛笔标题 / 硬切缓推 / 按城市气质程序化生成原创配乐），图片张数与时长按城市情况自动决定。用户说“用圆弧城市/弧底做个<城市>宣传片”“给<城市>做一条城市宣传视频”“把<城市>做成抖音弧形球面那种视频”“帮我做个城市宣传片”时使用；支持不配置任何模型 API（用 WorkBuddy 内置生图工具或已有照片即可）。
+description: 圆弧城市（又称“弧底”）：只要给一个城市名，就自动调研城市特点与地标，产出 20–40 秒的“巨大球面只露顶部平缓弧”风格城市宣传短视频（1920×1080 / 30fps / 毛笔标题 / 硬切缓推 / 按城市气质程序化生成原创配乐），图片张数与时长按城市情况自动决定。用户说“用圆弧城市/弧底做个<城市>宣传片”“给<城市>做一条城市宣传视频”“把<城市>做成抖音弧形球面那种视频”“帮我做个城市宣传片”时使用；支持不配置任何模型 API（用 Agent 自带生图工具或已有照片即可）。
 agent_created: true
 ---
 
@@ -21,18 +21,18 @@ agent_created: true
 
 | 必需 | 说明 |
 |---|---|
-| WorkBuddy（本 Agent） | 负责城市调研、策划、写 `city_profile.json`、调度脚本、交付 |
+| 宿主 Agent | 不限定客户端：负责城市调研、策划、写 `city_profile.json`、调度脚本、交付 |
 | Python 3.9+ 与依赖 | `numpy`、`opencv-python`、`Pillow`（`python scripts/check_env.py` 自检；缺则 `pip install numpy opencv-python Pillow`） |
 | ffmpeg / ffprobe | 在 PATH 中；用于编码 mp4、混入音轨、取证 |
-| 生图能力（三选一） | ① WorkBuddy 内置生图工具（无需任何配置，推荐）② 自配任意 OpenAI 兼容生图 API（见下）③ 用户已有照片放 `photos/` 直接用，不调任何生图 API |
+| 生图能力（三选一） | ① Agent 自带的生图/图生图工具（无需任何配置，推荐）② 自配任意 OpenAI 兼容生图 API（见下）③ 用户已有照片放 `photos/` 直接用，不调任何生图 API |
 
-可选：配置大模型 API 用于自动策划 `city_profile.json`（不配置时由当前 WorkBuddy 模型直接完成策划，效果更可控）。
+可选：配置大模型 API 用于自动策划 `city_profile.json`（不配置时由当前 Agent 模型直接完成策划，效果更可控）。
 
 ## 模型配置（可自由配置，也可完全不配）
 
 **不调任何 API 也能完整出片**：
-- 策划 = 当前 WorkBuddy 模型按 `references/city-research.md` 直接写 `city_profile.json`。
-- 生图 = WorkBuddy 内置生图工具（如 ImageGen，支持文生图/参考图生图）；或用户已有照片直接进流程。
+- 策划 = 当前 Agent 模型按 `references/city-research.md` 直接写 `city_profile.json`。
+- 生图 = Agent 自带的生图工具（支持文生图/参考图生图）；或用户已有照片直接进流程。
 
 **想接自己的模型 API**（任意 OpenAI 兼容端点，均为可选环境变量）：
 
